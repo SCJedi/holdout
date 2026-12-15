@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdout #1 - A Perfectly Imperfect World</title>
+<meta name="claude:search" content="Holdout issue 1, A Perfectly Imperfect World: a 22-page colour comic about a carpenter-engineer who measures a failing suspension bridge and helps a city save itself. Read it by scrolling down the page; a button switches between fit-to-screen and full-width pages. Bright anime-influenced superhero comic art on a dark reader background. A web comic, graphic novel issue, comic book reader.">
+<style>
+  html, body { margin: 0; background: #1b1f23; color: #d8dde2; font: 16px/1.5 Segoe UI, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+           background: #252d32; border-bottom: 1px solid #111; }
+  header b { margin-right: auto; letter-spacing: .04em; }
+  header span { color: #8b949c; font-size: 14px; }
+  button { background: #174b48; color: #fff; border: 0; border-radius: 4px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  button:hover, button:focus-visible { background: #1f6661; }
+  main { padding: 18px 0 40px; }
+  figure { margin: 0 auto 18px; text-align: center; }
+  img { display: block; margin: 0 auto; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.6); height: auto;
+        width: min(1000px, 96vw); }
+  img.spread { width: min(1960px, 98vw); }
+  body.fit img { width: auto; max-width: 96vw; height: auto; max-height: calc(100vh - 80px); }
+  body.wide img { width: min(1400px, 98vw); }
+  body.wide img.spread { width: min(2750px, 98vw); }
+  figcaption { color: #6f7880; font-size: 13px; padding-top: 6px; }
+  footer { text-align: center; color: #8b949c; padding: 10px 16px 50px; }
+  @media (max-width: 640px) { header span { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <b>HOLDOUT #1 &middot; A Perfectly Imperfect World</b>
+  <span>scroll to read</span>
+  <button id="size" type="button">Fit to screen</button>
+</header>
+<main id="main"></main>
+<footer>End of issue 1 &middot; Next: Outside</footer>
+<script>
+  var pages = ["cover", "page-01", "page-02", "page-03", "page-04", "page-05", "page-06-07", "page-08", "page-09",
+    "page-10", "page-11", "page-12", "page-13", "page-14", "page-15", "page-16", "page-17", "page-18", "page-19",
+    "page-20", "page-21", "page-22"];
+  var main = document.getElementById("main");
+  pages.forEach(function (name, i) {
+    var fig = document.createElement("figure");
+    var im = document.createElement("img");
+    var label = name === "cover" ? "Cover" : "Page " + name.replace("page-", "").replace(/^0/, "").replace("-0", "-");
+    im.src = "pages/" + name + ".jpg";
+    im.alt = "Holdout issue 1, " + label.toLowerCase();
+    if (i > 1) im.loading = "lazy";
+    if (name === "page-06-07") im.className = "spread";
+    var cap = document.createElement("figcaption");
+    cap.textContent = label;
+    fig.appendChild(im);
+    fig.appendChild(cap);
+    main.appendChild(fig);
+  });
+  var modes = ["", "fit", "wide"], labels = ["Fit to screen", "Full width", "Reading width"], m = 0;
+  document.getElementById("size").onclick = function () {
+    m = (m + 1) % 3;
+    document.body.className = modes[m];
+    this.textContent = labels[m];
+  };
+</script>
+</body>
+</html>
