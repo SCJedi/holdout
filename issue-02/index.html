@@ -34,10 +34,6 @@
   .pick { display: inline-block; margin-top: 12px; padding: 13px 34px; border-radius: 5px; background: #b3261e; color: #fff !important; text-decoration: none;
           font: 700 22px/1 Impact, "Arial Narrow Bold", sans-serif-condensed, sans-serif; font-synthesis: none; letter-spacing: .05em; text-transform: uppercase; }
   .pick:hover, .pick:focus-visible { background: #cf352c; }
-  .banner { display: block; width: min(708px, 92vw); margin: 26px auto 0; border: 4px solid #c89e55; border-radius: 12px; overflow: hidden; background: #0b1416; color: #fff; text-align: center; text-decoration: none; }
-  .banner img { width: 100%; box-shadow: none; }
-  .banner b { display: block; padding: 14px 12px 0; color: #ffd65a; font: 700 clamp(22px, 5vw, 32px)/1.1 Impact, "Arial Narrow Bold", sans-serif-condensed, sans-serif; font-synthesis: none; text-transform: uppercase; }
-  .banner .pick { margin: 12px 0 18px; }
   @media (max-width: 640px) { header span { display: none; } }
 </style>
 </head>
@@ -51,7 +47,7 @@
 <main id="main"></main>
 <footer>End of issue 2<br>United Steps Comics</footer>
 <script>
-  var pages = ["cover", "page-01", "page-02", "page-03", "page-04", "page-05", "page-06", "page-07", "page-08", "page-09", "page-10", "page-11", "page-12", "page-13", "page-14", "page-15", "page-16-17", "page-18", "page-19", "page-20", "page-21", "page-22", "page-23-vote"], links = {"page-23-vote": {"link": "https://scjedi.github.io/holdout/vote/", "label": "Pick one", "alt": "Which one should Ezra choose? The Thunderclap, The Nightlight, The Skycutter."}};
+  var pages = ["cover", "page-01", "page-02", "page-03", "page-04", "page-05", "page-06", "page-07", "page-08", "page-09", "page-10", "page-11", "page-12", "page-13", "page-14", "page-15", "page-16-17", "page-18", "page-19", "page-20", "page-21", "page-22", "page-23-vote"], links = {"page-23-vote": {"link": "https://holdout.srv1045598.hstgr.cloud/", "label": "Pick one", "alt": "Which one should Ezra choose? The Thunderclap, The Nightlight, The Skycutter."}};
   var main = document.getElementById("main");
   pages.forEach(function (name, i) {
     var fig = document.createElement("figure");
@@ -67,7 +63,7 @@
     cap.textContent = label;
     if (go) {
       var a = document.createElement("a"), b = document.createElement("a");
-      a.href = b.href = go.link; b.className = "pick"; b.textContent = go.label;
+      a.href = b.href = go.link; a.target = b.target = "_blank"; a.rel = b.rel = "noopener"; b.className = "pick"; b.textContent = go.label;
       a.appendChild(im); fig.appendChild(a); fig.appendChild(b);
     } else {
       fig.appendChild(im);
